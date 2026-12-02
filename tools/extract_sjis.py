@@ -17,7 +17,7 @@ def strings(b):
     for m in re.finditer(rb'(?<=\x00)[^\x00]+(?=\x00)', b):
         try: t = m.group().decode('cp932')
         except UnicodeDecodeError: continue
-        if not JP.search(t) or not all(c.isprintable() or c in '\n\t' for c in t): continue
+        if not JP.search(t) or not all(c.isprintable() or c in '\n\t　' for c in t): continue   # 12-02: 전각 공백 U+3000 은 isprintable()=False → 　 든 문자열 43개가 통째로 빠졌음(유닛 정보 40·ノーマル　２ 등, data/sjis_extra.tsv 로 보충)
         o = m.start(); n = W.get(BASE + o, 0) + (W.get(BASE + o + 1, 0) if t.startswith('\t') else 0)
         if n: out.append((o, n, t))
     return out
